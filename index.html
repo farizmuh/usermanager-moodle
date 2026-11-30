@@ -102,55 +102,52 @@
   </header>
 
   <!-- MAIN APP CONTAINER -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-      <!-- ================= LEFT COLUMN: CONFIGURATION PANEL ================= -->
-      <aside class="lg:col-span-5 space-y-5">
-        
-        <!-- CARD 1: GLOBAL EXAM & CLASS SETTINGS -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+    <!-- ================= ROW 1: 3 CONFIGURATION CARDS SEBARIS (3 COLUMNS) ================= -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+      
+      <!-- CARD 1: GLOBAL EXAM & CLASS SETTINGS -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 flex flex-col justify-between">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
             <div class="flex items-center gap-2 text-slate-900 font-semibold text-sm">
               <i data-lucide="sliders" class="w-4 h-4 text-blue-600"></i>
               <span>Parameter Ujian & Penomoran</span>
             </div>
-            <span class="text-xs text-slate-400 font-mono">Format: [prefix][jurusan][kelas]_[absen]</span>
+            <span class="text-[10px] text-slate-400 font-mono">1/3</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <!-- Prefix Kode Ujian -->
             <div>
-              <label for="input-prefix" class="block text-xs font-medium text-slate-700 mb-1">Prefix Kode Ujian</label>
+              <label for="input-prefix" class="block text-xs font-medium text-slate-700 mb-1">Prefix Ujian</label>
               <input type="text" id="input-prefix" value="uji" 
-                class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900 uppercase-to-lower"
-                placeholder="cth: uji, pts, pas">
+                class="w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900 uppercase-to-lower"
+                placeholder="cth: uji, pts">
             </div>
 
             <!-- Tingkat / Kelas -->
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="input-kelas" class="block text-xs font-medium text-slate-700">Tingkat / Kelas</label>
-                <span class="text-[10px] text-slate-400">otomatis kecil</span>
               </div>
               <input type="text" id="input-kelas" value="x" 
-                class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900 uppercase-to-lower"
-                placeholder="cth: x, xi, xii, x-1">
+                class="w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900 uppercase-to-lower"
+                placeholder="cth: x, xi, xii">
             </div>
           </div>
 
           <!-- Quick Selector Kelas -->
           <div>
-            <div class="text-[11px] text-slate-500 mb-1 flex items-center justify-between">
-              <span>Pilihan Cepat Kelas:</span>
-            </div>
-            <div class="flex flex-wrap gap-1.5" id="quick-kelas-container">
-              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="x">X</button>
-              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="xi">XI</button>
-              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="xii">XII</button>
-              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="x-1">X-1</button>
-              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="xi-1">XI-1</button>
-              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="xii-1">XII-1</button>
+            <div class="text-[10px] text-slate-400 mb-1">Pilihan Cepat Kelas:</div>
+            <div class="flex flex-wrap gap-1" id="quick-kelas-container">
+              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="x">X</button>
+              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="xi">XI</button>
+              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="xii">XII</button>
+              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="x-1">X-1</button>
+              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="xi-1">XI-1</button>
+              <button type="button" class="quick-chip-kelas px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="xii-1">XII-1</button>
             </div>
           </div>
 
@@ -158,92 +155,94 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label for="input-jurusan" class="block text-xs font-medium text-slate-700">Kode Jurusan</label>
-              <span class="text-[10px] text-slate-400">otomatis kecil & tanpa spasi</span>
+              <span class="text-[10px] text-slate-400">otomatis huruf kecil</span>
             </div>
             <input type="text" id="input-jurusan" value="tkj" 
-              class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900 uppercase-to-lower"
-              placeholder="cth: tkj, rpl, akl, otkp, tsm, bdp">
+              class="w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900 uppercase-to-lower"
+              placeholder="cth: tkj, rpl, akl">
             
             <!-- Quick Chips Jurusan -->
-            <div class="flex flex-wrap gap-1.5 mt-2" id="quick-jurusan-container">
-              <button type="button" class="quick-chip px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="tkj">TKJ</button>
-              <button type="button" class="quick-chip px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="rpl">RPL</button>
-              <button type="button" class="quick-chip px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="mm">MM/DKV</button>
-              <button type="button" class="quick-chip px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="akl">AKL</button>
-              <button type="button" class="quick-chip px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="otkp">OTKP</button>
-              <button type="button" class="quick-chip px-2 py-0.5 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="tsm">TSM</button>
+            <div class="flex flex-wrap gap-1 mt-1.5" id="quick-jurusan-container">
+              <button type="button" class="quick-chip px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="tkj">TKJ</button>
+              <button type="button" class="quick-chip px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="rpl">RPL</button>
+              <button type="button" class="quick-chip px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="mm">MM</button>
+              <button type="button" class="quick-chip px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="akl">AKL</button>
+              <button type="button" class="quick-chip px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="otkp">OTKP</button>
+              <button type="button" class="quick-chip px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-600 rounded border border-slate-200 transition" data-val="tsm">TSM</button>
             </div>
           </div>
 
           <!-- Parameter Absen -->
-          <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="grid grid-cols-2 gap-3 pt-0.5">
             <div>
-              <label for="input-absen-mulai" class="block text-xs font-medium text-slate-700 mb-1">Nomor Awal Absen</label>
+              <label for="input-absen-mulai" class="block text-xs font-medium text-slate-700 mb-1">Awal Absen</label>
               <input type="number" id="input-absen-mulai" value="1" min="1" max="999"
-                class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900">
+                class="w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900">
             </div>
             <div>
-              <label for="select-padding" class="block text-xs font-medium text-slate-700 mb-1">Format Digit Absen</label>
-              <select id="select-padding" class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 text-slate-900">
-                <option value="2" selected>2 Digit (01, 02...)</option>
-                <option value="3">3 Digit (001, 002...)</option>
+              <label for="select-padding" class="block text-xs font-medium text-slate-700 mb-1">Digit Absen</label>
+              <select id="select-padding" class="w-full text-xs px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 text-slate-900">
+                <option value="2" selected>2 Digit (01, 02)</option>
+                <option value="3">3 Digit (001, 002)</option>
               </select>
             </div>
           </div>
-
-          <!-- Live Sample Lastname Preview Badge -->
-          <div class="bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2 text-xs flex items-center justify-between">
-            <span class="text-blue-700 font-medium">Contoh `lastname`:</span>
-            <span id="badge-sample-lastname" class="font-mono font-bold text-blue-900 bg-white px-2 py-0.5 rounded border border-blue-200">
-              ujitkjx_01
-            </span>
-          </div>
         </div>
 
-        <!-- CARD 2: PASSWORD SETTINGS -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <!-- Live Sample Lastname Preview Badge -->
+        <div class="mt-3 bg-blue-50/80 border border-blue-100 rounded-lg px-3 py-2 text-xs flex items-center justify-between">
+          <span class="text-blue-700 font-medium">Contoh `lastname`:</span>
+          <span id="badge-sample-lastname" class="font-mono font-bold text-blue-900 bg-white px-2 py-0.5 rounded border border-blue-200">
+            ujitkjx_01
+          </span>
+        </div>
+      </div>
+
+      <!-- CARD 2: PASSWORD SETTINGS -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 flex flex-col justify-between">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
             <div class="flex items-center gap-2 text-slate-900 font-semibold text-sm">
               <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
               <span>Pengaturan Password</span>
             </div>
             <div class="flex items-center gap-1.5 text-xs">
-              <span class="text-slate-500">Mode:</span>
-              <span id="badge-pass-mode" class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-medium text-[11px]">Seragam</span>
+              <span id="badge-pass-mode" class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-medium text-[10px]">Seragam</span>
+              <span class="text-[10px] text-slate-400 font-mono">2/3</span>
             </div>
           </div>
 
           <!-- Mode Selector Radio -->
           <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-lg text-xs">
-            <label class="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md cursor-pointer transition has-[:checked]:bg-white has-[:checked]:text-blue-700 has-[:checked]:shadow-sm font-medium text-slate-600">
+            <label class="flex items-center justify-center gap-1.5 py-1 px-2 rounded-md cursor-pointer transition has-[:checked]:bg-white has-[:checked]:text-blue-700 has-[:checked]:shadow-sm font-medium text-slate-600">
               <input type="radio" name="pass-mode" value="uniform" checked class="hidden" id="radio-pass-uniform">
               <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              <span>Password Seragam</span>
+              <span>Seragam</span>
             </label>
-            <label class="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md cursor-pointer transition has-[:checked]:bg-white has-[:checked]:text-blue-700 has-[:checked]:shadow-sm font-medium text-slate-600">
+            <label class="flex items-center justify-center gap-1.5 py-1 px-2 rounded-md cursor-pointer transition has-[:checked]:bg-white has-[:checked]:text-blue-700 has-[:checked]:shadow-sm font-medium text-slate-600">
               <input type="radio" name="pass-mode" value="random" class="hidden" id="radio-pass-random">
               <i data-lucide="dice-5" class="w-3.5 h-3.5"></i>
-              <span>Acak per Siswa</span>
+              <span>Acak Siswa</span>
             </label>
           </div>
 
           <!-- UNIFORM PASSWORD INPUT WRAPPER -->
           <div id="section-uniform-pass" class="space-y-2">
             <label for="input-uniform-password" class="block text-xs font-medium text-slate-700">
-              Password Seragam Siswa <span class="text-slate-400 font-normal">(Real-time update)</span>
+              Password Seragam Siswa <span class="text-slate-400 font-normal">(Real-time)</span>
             </label>
             <div class="relative">
               <input type="password" id="input-uniform-password" value="Ujian2026*"
-                class="w-full text-xs px-3 py-2 pr-10 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
-                placeholder="Ketik password seragam...">
+                class="w-full text-xs px-2.5 py-1.5 pr-9 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
+                placeholder="Ketik password...">
               <button type="button" id="btn-toggle-pass-visibility" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5">
-                <i data-lucide="eye" id="icon-pass-eye" class="w-4 h-4"></i>
+                <i data-lucide="eye" class="w-4 h-4"></i>
               </button>
             </div>
             
             <!-- Quick Password Suggestions -->
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 pt-1">
-              <span>Template Cepat:</span>
+            <div class="flex items-center gap-1 text-[11px] text-slate-500">
+              <span>Cepat:</span>
               <button type="button" class="btn-preset-pass text-blue-600 hover:underline" data-pass="Ujian2026*">Ujian2026*</button>
               <span>•</span>
               <button type="button" class="btn-preset-pass text-blue-600 hover:underline" data-pass="SmkBisa#1">SmkBisa#1</button>
@@ -252,14 +251,14 @@
             </div>
 
             <!-- Moodle Password Policy Checklist Indicator -->
-            <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-[11px]">
+            <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-[11px]">
               <div class="flex items-center justify-between">
-                <span class="font-medium text-slate-700">Standar Kebijakan Password Moodle:</span>
+                <span class="font-medium text-slate-700 text-[10px]">Standar Password Moodle:</span>
                 <span id="badge-pass-policy-status" class="px-1.5 py-0.5 text-[10px] rounded font-semibold bg-emerald-100 text-emerald-800">
-                  Memenuhi Standar
+                  Memenuhi
                 </span>
               </div>
-              <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-slate-600 text-[10px]">
+              <div class="grid grid-cols-2 gap-x-1.5 gap-y-0.5 text-slate-600 text-[10px]">
                 <div class="flex items-center gap-1" id="rule-min-length">
                   <i data-lucide="check" class="w-3 h-3 text-emerald-500"></i>
                   <span>Min. 8 karakter</span>
@@ -278,7 +277,7 @@
                 </div>
                 <div class="flex items-center gap-1 col-span-2" id="rule-symbol">
                   <i data-lucide="check" class="w-3 h-3 text-emerald-500"></i>
-                  <span>Simbol / Non-alfanumerik (*, #, !, dll)</span>
+                  <span>Simbol / Tanda (*, #, !)</span>
                 </div>
               </div>
             </div>
@@ -288,46 +287,55 @@
           <div id="section-random-pass" class="hidden space-y-2">
             <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-medium flex items-center gap-1.5">
-                  <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
-                  Mode Password Acak Aktif
+                <span class="font-medium flex items-center gap-1 text-[11px]">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600"></i>
+                  Password Acak Aktif
                 </span>
-                <button type="button" id="btn-regenerate-random-pass" class="text-xs text-blue-700 hover:text-blue-900 font-medium underline flex items-center gap-1">
+                <button type="button" id="btn-regenerate-random-pass" class="text-[11px] text-blue-700 hover:text-blue-900 font-medium underline flex items-center gap-1">
                   <i data-lucide="refresh-cw" class="w-3 h-3"></i> Acak Ulang
                 </button>
               </div>
-              <p class="text-[11px] text-amber-700 leading-relaxed">
-                Setiap siswa akan mendapatkan password unik 8 karakter alfanumerik yang mudah dibaca (menghindari karakter ambigu seperti 0, O, l, 1, I). Cocok diekspor ke Rekap Kartu Peserta Excel.
+              <p class="text-[10px] text-amber-700 leading-relaxed">
+                Setiap siswa mendapatkan 8 karakter unik alfanumerik tanpa karakter ambigu (0, O, l, 1, I).
               </p>
             </div>
           </div>
         </div>
 
-        <!-- CARD 3: EMAIL DOMAIN & MOODLE ENROLLMENT (COHORT/COURSE/GROUP) -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="text-[10px] text-slate-400 italic pt-1">
+          * Perubahan password langsung terupdate di seluruh tabel.
+        </div>
+      </div>
+
+      <!-- CARD 3: EMAIL DOMAIN & MOODLE ENROLLMENT (COHORT/COURSE/GROUP) -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 flex flex-col justify-between">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
             <div class="flex items-center gap-2 text-slate-900 font-semibold text-sm">
               <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
               <span>Email & Pengelompokan Moodle</span>
             </div>
-            <span class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              <span>Unik & Otomatis</span>
-            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] text-emerald-600 font-semibold flex items-center gap-0.5">
+                <i data-lucide="shield-check" class="w-3 h-3"></i>
+                <span>Unik</span>
+              </span>
+              <span class="text-[10px] text-slate-400 font-mono">3/3</span>
+            </div>
           </div>
 
           <!-- Pola Format Email -->
           <div>
             <div class="flex items-center justify-between mb-1">
               <label for="select-email-pattern" class="block text-xs font-medium text-slate-700">Format Pola Email</label>
-              <span class="text-[10px] text-indigo-600 font-medium">Mengandung Jurusan & Kelas</span>
+              <span class="text-[10px] text-indigo-600 font-medium">Auto Jurusan & Kelas</span>
             </div>
-            <select id="select-email-pattern" class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 text-slate-900 font-mono">
-              <option value="user_jurusan_kelas" selected>[username].[jurusan].[kelas]@[domain] (Rekomendasi)</option>
-              <option value="jurusan_kelas_user">[jurusan][kelas]_[username]@[domain]</option>
-              <option value="user_jurusan_kelas_underscore">[username]_[jurusan][kelas]@[domain]</option>
-              <option value="lastname">[lastname]@[domain] (cth: ujitkjx_01@...)</option>
-              <option value="user_only">[username]@[domain] (tanpa jurusan/kelas)</option>
+            <select id="select-email-pattern" class="w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 text-slate-900 font-mono">
+              <option value="user_jurusan_kelas" selected>[user].[jurusan].[kelas]@[domain]</option>
+              <option value="jurusan_kelas_user">[jurusan][kelas]_[user]@[domain]</option>
+              <option value="user_jurusan_kelas_underscore">[user]_[jurusan][kelas]@[domain]</option>
+              <option value="lastname">[lastname]@[domain]</option>
+              <option value="user_only">[user]@[domain]</option>
             </select>
           </div>
 
@@ -337,56 +345,58 @@
               Domain Email Otomatis
             </label>
             <div class="relative">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-xs">@</span>
+              <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-xs">@</span>
               <input type="text" id="input-email-domain" value="ujian.smk.id"
-                class="w-full text-xs pl-7 pr-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
+                class="w-full text-xs pl-6 pr-2.5 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
                 placeholder="cth: ujian.sekolah.sch.id">
             </div>
-          </div>
-
-          <!-- Live Sample Email Preview Badge -->
-          <div class="bg-indigo-50/70 border border-indigo-100 rounded-lg px-3 py-2 text-xs flex items-center justify-between">
-            <span class="text-indigo-700 font-medium">Contoh Email:</span>
-            <span id="badge-sample-email" class="font-mono font-bold text-indigo-900 bg-white px-2 py-0.5 rounded border border-indigo-200 truncate max-w-[210px]" title="26-01-10-001.tkj.x@ujian.smk.id">
-              26-01-10-001.tkj.x@ujian.smk.id
-            </span>
           </div>
 
           <!-- Cohort 1 -->
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label for="input-cohort" class="block text-xs font-medium text-slate-700">Cohort 1 (Rombel / Angkatan)</label>
-              <button type="button" id="btn-sync-cohort" class="text-[10px] text-blue-600 hover:underline">Sinkron dari Jurusan-Kelas</button>
+              <label for="input-cohort" class="block text-xs font-medium text-slate-700">Cohort 1 (Rombel)</label>
+              <button type="button" id="btn-sync-cohort" class="text-[10px] text-blue-600 hover:underline">Sinkron</button>
             </div>
             <input type="text" id="input-cohort" value="TKJ-X"
-              class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900 uppercase"
-              placeholder="cth: TKJ-X, XII-RPL-1">
-            <span class="text-[10px] text-slate-400 mt-1 block">Otomatis dimasukkan ke kolom `cohort1` di file CSV Moodle. Kosongkan jika tidak dipakai.</span>
+              class="w-full text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900 uppercase"
+              placeholder="cth: TKJ-X">
           </div>
 
           <!-- Course 1 & Group 1 -->
-          <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label for="input-course" class="block text-xs font-medium text-slate-700 mb-1">Course 1 (Shortname)</label>
+              <label for="input-course" class="block text-[11px] font-medium text-slate-700 mb-0.5">Course 1</label>
               <input type="text" id="input-course"
-                class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
-                placeholder="cth: MTK-X (opsional)">
+                class="w-full text-xs px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
+                placeholder="MTK-X (opsi)">
             </div>
             <div>
-              <label for="input-group" class="block text-xs font-medium text-slate-700 mb-1">Group 1 (Grup Kelas)</label>
+              <label for="input-group" class="block text-[11px] font-medium text-slate-700 mb-0.5">Group 1</label>
               <input type="text" id="input-group"
-                class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
-                placeholder="cth: Sesi-1 (opsional)">
-            </div>
-          </div>
-        </div>
-              <input type="text" id="input-group"
-                class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
-                placeholder="cth: Sesi-1 (opsional)">
+                class="w-full text-xs px-2 py-1.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
+                placeholder="Sesi-1 (opsi)">
             </div>
           </div>
         </div>
 
+        <!-- Live Sample Email Preview Badge -->
+        <div class="mt-3 bg-indigo-50/80 border border-indigo-100 rounded-lg px-2.5 py-2 text-xs flex items-center justify-between">
+          <span class="text-indigo-700 font-medium text-[11px]">Contoh Email:</span>
+          <span id="badge-sample-email" class="font-mono font-bold text-indigo-900 bg-white px-1.5 py-0.5 rounded border border-indigo-200 truncate max-w-[190px] text-[11px]" title="26-01-10-001.tkj.x@ujian.smk.id">
+            26-01-10-001.tkj.x@ujian.smk.id
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= ROW 2: INPUT DATA SISWA & PRATINJAU / EKSPOR ================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT: INPUT DATA SISWA (4 COLUMNS) -->
+      <aside class="lg:col-span-4 space-y-5">
+        
         <!-- CARD 4: INPUT DATA SISWA (TAB SWITCHER) -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100">
@@ -396,7 +406,7 @@
             </div>
             <button type="button" id="btn-download-template" class="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:text-blue-800 font-medium">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Template Excel (.xlsx)</span>
+              <span>Template Excel</span>
             </button>
           </div>
 
@@ -404,11 +414,11 @@
           <div class="flex border-b border-slate-200 text-xs font-medium">
             <button type="button" id="tab-btn-upload" class="flex-1 py-2 text-center border-b-2 border-blue-600 text-blue-600 font-semibold flex items-center justify-center gap-1.5 transition">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              <span>Upload Excel / CSV</span>
+              <span>Upload File</span>
             </button>
             <button type="button" id="tab-btn-paste" class="flex-1 py-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition">
               <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
-              <span>Copy-Paste Langsung</span>
+              <span>Copy-Paste</span>
             </button>
           </div>
 
@@ -419,14 +429,14 @@
                 <i data-lucide="cloud-upload" class="w-6 h-6"></i>
               </div>
               <div>
-                <p class="text-xs font-semibold text-slate-700">Tarik & Lepaskan file Excel / CSV ke sini</p>
-                <p class="text-[11px] text-slate-400 mt-0.5">atau <span class="text-blue-600 underline">pilih file dari komputer</span> (.xlsx, .xls, .csv)</p>
+                <p class="text-xs font-semibold text-slate-700">Tarik file Excel / CSV ke sini</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">atau <span class="text-blue-600 underline">pilih file</span> (.xlsx, .xls, .csv)</p>
               </div>
               <input type="file" id="file-input" accept=".xlsx, .xls, .csv" class="hidden">
             </div>
 
             <div class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-              <span class="font-semibold text-slate-700">Format Kolom Otomatis:</span> Kolom 1 = <code class="text-blue-700">Username/NISN</code>, Kolom 2 = <code class="text-blue-700">Nama Lengkap</code>. Baris header pertama otomatis diabaikan.
+              <span class="font-semibold text-slate-700">Format Kolom:</span> Kolom 1 = <code class="text-blue-700">Username/NISN</code>, Kolom 2 = <code class="text-blue-700">Nama Lengkap</code>. Baris header pertama otomatis diabaikan.
             </div>
           </div>
 
@@ -434,18 +444,18 @@
           <div id="tab-content-paste" class="space-y-3 hidden">
             <div>
               <div class="flex items-center justify-between mb-1">
-                <label for="textarea-paste" class="block text-xs font-medium text-slate-700">Paste Data 2 Kolom dari Excel / Sheets</label>
-                <span class="text-[10px] text-slate-400">Pemisah Tab / Koma</span>
+                <label for="textarea-paste" class="block text-xs font-medium text-slate-700">Paste Data (2 Kolom)</label>
+                <span class="text-[10px] text-slate-400">Tab / Koma</span>
               </div>
-              <textarea id="textarea-paste" rows="6"
-                class="w-full text-xs p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-800 leading-relaxed resize-y"
+              <textarea id="textarea-paste" rows="7"
+                class="w-full text-xs p-2.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-800 leading-relaxed resize-y"
                 placeholder="Contoh format paste:&#10;26-01-10-001	Ahmad Fauzan&#10;26-01-10-002	Budi Santoso&#10;26-01-10-003	Citra Dewi"></textarea>
             </div>
 
             <div class="flex gap-2">
-              <button type="button" id="btn-process-paste" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium shadow-sm transition">
+              <button type="button" id="btn-process-paste" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium shadow-sm transition">
                 <i data-lucide="check" class="w-4 h-4"></i>
-                <span>Proses Data Siswa</span>
+                <span>Proses Siswa</span>
               </button>
               <button type="button" id="btn-clear-paste" class="py-2 px-3 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-medium transition">
                 Bersihkan
@@ -456,8 +466,8 @@
 
       </aside>
 
-      <!-- ================= RIGHT COLUMN: PREVIEW & EXPORT PANEL ================= -->
-      <section class="lg:col-span-7 space-y-5">
+      <!-- RIGHT: PREVIEW & EXPORT PANEL (8 COLUMNS) -->
+      <section class="lg:col-span-8 space-y-5">
 
         <!-- STATS & SUMMARY BAR -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">

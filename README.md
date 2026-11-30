@@ -10,9 +10,9 @@ Aplikasi ini berjalan **100% di sisi browser (client-side)** tanpa server backen
 
 ## 🚀 Fitur Utama
 
-1. **Tata Letak 2 Kolom Interaktif:**
-   - **Panel Konfigurasi (Kiri):** Parameter ujian, penomoran otomatis, pengaturan password seragam/acak, domain email, dan cohort/course/group Moodle.
-   - **Panel Preview & Ekspor (Kanan):** Statistik ringkasan, pencarian real-time, tabel live preview dengan inline editing & delete baris, serta tombol unduh file.
+1. **Tata Letak Dashboard Modern & Terstruktur:**
+   - **Baris Konfigurasi Global (3 Kolom Sebaris):** Menata berdampingan secara rapi di bagian atas: (1) Parameter Ujian & Penomoran, (2) Pengaturan Password, dan (3) Email & Pengelompokan Moodle, sehingga seluruh parameter dapat dipantau sekaligus tanpa perlu scroll jauh.
+   - **Area Kerja Utama:** Panel Input Siswa di sebelah kiri (Upload File Excel/CSV & Copy-Paste) dan Panel Pratinjau & Ekspor yang luas di sebelah kanan.
 
 2. **Parameter Format Ujian:**
    - **Prefix Kode Ujian:** Default `uji` (bebas diubah).
