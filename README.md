@@ -28,12 +28,21 @@ Aplikasi ini berjalan **100% di sisi browser (client-side)** tanpa server backen
    - **Checklist Kebijakan Password Moodle:** Indikator non-blokir untuk 8+ karakter, huruf besar, huruf kecil, angka, dan simbol.
    - **Mode Sekunder (Password Acak per Siswa):** Menghasilkan 8 karakter alfanumerik yang mudah dibaca (menghindari karakter ambigu seperti `0`, `O`, `l`, `1`, `I`).
 
-4. **Metode Input Data Siswa:**
+4. **Format Email Unik Mengandung Jurusan & Kelas:**
+   - **Pola Default:** `[username].[jurusan].[kelas]@[domain]` (misal: `26-01-10-001.tkj.x@ujian.smk.id`). Menjamin keunikan 100% sekaligus memudahkan identifikasi jurusan dan kelas akun siswa.
+   - **Pilihan Pola Lainnya:**
+     - `[jurusan][kelas]_[username]@[domain]` (misal: `tkjx_26-01-10-001@ujian.smk.id`)
+     - `[username]_[jurusan][kelas]@[domain]` (misal: `26-01-10-001_tkjx@ujian.smk.id`)
+     - `[lastname]@[domain]` (misal: `ujitkjx_01@ujian.smk.id`)
+     - `[username]@[domain]` (standar tanpa jurusan/kelas)
+   - Dilengkapi *Live Sample Badge* yang langsung berubah saat Anda mengganti jurusan, kelas, atau domain.
+
+5. **Metode Input Data Siswa:**
    - **Tab Upload Excel / CSV:** Mendukung drag & drop file `.xlsx`, `.xls`, `.csv`. Dilengkapi tombol **"Download Template Excel (.xlsx)"** dan deteksi kolom otomatis (Kolom 1: Username, Kolom 2: Nama Lengkap).
    - **Tab Copy-Paste:** Textarea untuk menempel data 2 kolom langsung dari Microsoft Excel atau Google Sheets.
    - **Tombol Data Contoh:** Memuat 36 data siswa realistis dalam 1 klik untuk pengujian instan.
 
-5. **Fitur Ekspor & Output:**
+6. **Fitur Ekspor & Output:**
    - **Download CSV Moodle (`.csv`):** Menggunakan format UTF-8 dengan BOM dan pemisah koma (`,`), 100% kompatibel dengan menu *Site Administration > Users > Accounts > Upload users*.
    - **Download Rekap Kartu Login (`.xlsx`):** File Excel rapi berisi No Absen, Nama Lengkap, Kode Kelas, Username Login, dan Password untuk pengawas ruang ujian.
    - **Salin Teks CSV:** Salin instan ke clipboard.

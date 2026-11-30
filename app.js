@@ -17,6 +17,7 @@
       paddingDigits: 2,
       passMode: 'uniform', // 'uniform' | 'random'
       uniformPassword: 'Ujian2026*',
+      emailPattern: 'user_jurusan_kelas', // 'user_jurusan_kelas' | 'jurusan_kelas_user' | 'user_jurusan_kelas_underscore' | 'lastname' | 'user_only'
       emailDomain: 'ujian.smk.id',
       cohort: 'TKJ-X',
       course: '',
@@ -96,7 +97,9 @@
     ruleSymbol: document.getElementById('rule-symbol'),
 
     // Email & Moodle Groups
+    selectEmailPattern: document.getElementById('select-email-pattern'),
     inputEmailDomain: document.getElementById('input-email-domain'),
+    badgeSampleEmail: document.getElementById('badge-sample-email'),
     inputCohort: document.getElementById('input-cohort'),
     btnSyncCohort: document.getElementById('btn-sync-cohort'),
     inputCourse: document.getElementById('input-course'),
@@ -182,6 +185,44 @@
     const kelas = cleanIdentifier(state.config.kelas);
     const padded = getPaddedIndex(index, state.config.absenMulai, state.config.paddingDigits);
     return `${prefix}${jurusan}${kelas}_${padded}`;
+  }
+
+  // Generate Email containing kelas and jurusan
+  function computeEmail(cleanUser, lastname) {
+    if (!cleanUser) return '';
+    const domain = (state.config.emailDomain || 'ujian.smk.id').trim();
+    const jurusan = cleanIdentifier(state.config.jurusan);
+    const kelas = cleanIdentifier(state.config.kelas);
+    const pattern = state.config.emailPattern || 'user_jurusan_kelas';
+
+    let localPart = '';
+    switch (pattern) {
+      case 'user_jurusan_kelas': // [username].[jurusan].[kelas]
+        localPart = [cleanUser, jurusan, kelas].filter(Boolean).join('.');
+        break;
+      case 'jurusan_kelas_user': // [jurusan][kelas]_[username]
+        {
+          const jk = `${jurusan}${kelas}`;
+          localPart = jk ? `${jk}_${cleanUser}` : cleanUser;
+        }
+        break;
+      case 'user_jurusan_kelas_underscore': // [username]_[jurusan][kelas]
+        {
+          const jk2 = `${jurusan}${kelas}`;
+          localPart = jk2 ? `${cleanUser}_${jk2}` : cleanUser;
+        }
+        break;
+      case 'lastname': // [lastname] e.g. ujitkjx_01
+        localPart = lastname || cleanUser;
+        break;
+      case 'user_only': // [username]
+        localPart = cleanUser;
+        break;
+      default:
+        localPart = [cleanUser, jurusan, kelas].filter(Boolean).join('.');
+    }
+
+    return `${localPart}@${domain}`;
   }
 
   // Check Moodle Password Policy
@@ -459,7 +500,7 @@
       const cleanUser = cleanIdentifier(st.rawUsername);
       const cleanFirst = (st.rawFirstname || '').trim();
       const lastname = computeLastname(idx);
-      const email = cleanUser ? `${cleanUser}@${state.config.emailDomain.trim()}` : '';
+      const email = computeEmail(cleanUser, lastname);
 
       // Determine password
       let password = '';
@@ -523,6 +564,13 @@
     // 1. Update Sample Lastname Preview Badge
     const sampleLastname = computeLastname(0);
     DOM.badgeSampleLastname.textContent = sampleLastname;
+
+    // Update Sample Email Preview Badge
+    const sampleEmail = computeEmail('26-01-10-001', sampleLastname);
+    if (DOM.badgeSampleEmail) {
+      DOM.badgeSampleEmail.textContent = sampleEmail;
+      DOM.badgeSampleEmail.title = sampleEmail;
+    }
 
     // 2. Compute processed list
     const { list, total, validCount, duplicateCount } = getComputedStudents();
@@ -948,6 +996,13 @@
     });
 
     // 3. Email & Cohort Inputs
+    if (DOM.selectEmailPattern) {
+      DOM.selectEmailPattern.addEventListener('change', (e) => {
+        state.config.emailPattern = e.target.value;
+        renderApp();
+      });
+    }
+
     DOM.inputEmailDomain.addEventListener('input', (e) => {
       state.config.emailDomain = e.target.value.trim();
       renderApp();

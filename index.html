@@ -310,13 +310,31 @@
               <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
               <span>Email & Pengelompokan Moodle</span>
             </div>
-            <span class="text-xs text-slate-400">Opsional</span>
+            <span class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Unik & Otomatis</span>
+            </span>
+          </div>
+
+          <!-- Pola Format Email -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="select-email-pattern" class="block text-xs font-medium text-slate-700">Format Pola Email</label>
+              <span class="text-[10px] text-indigo-600 font-medium">Mengandung Jurusan & Kelas</span>
+            </div>
+            <select id="select-email-pattern" class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 text-slate-900 font-mono">
+              <option value="user_jurusan_kelas" selected>[username].[jurusan].[kelas]@[domain] (Rekomendasi)</option>
+              <option value="jurusan_kelas_user">[jurusan][kelas]_[username]@[domain]</option>
+              <option value="user_jurusan_kelas_underscore">[username]_[jurusan][kelas]@[domain]</option>
+              <option value="lastname">[lastname]@[domain] (cth: ujitkjx_01@...)</option>
+              <option value="user_only">[username]@[domain] (tanpa jurusan/kelas)</option>
+            </select>
           </div>
 
           <!-- Email Domain -->
           <div>
             <label for="input-email-domain" class="block text-xs font-medium text-slate-700 mb-1">
-              Domain Email Otomatis <span class="text-slate-400 font-normal">([username]@[domain])</span>
+              Domain Email Otomatis
             </label>
             <div class="relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-xs">@</span>
@@ -324,6 +342,14 @@
                 class="w-full text-xs pl-7 pr-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
                 placeholder="cth: ujian.sekolah.sch.id">
             </div>
+          </div>
+
+          <!-- Live Sample Email Preview Badge -->
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-lg px-3 py-2 text-xs flex items-center justify-between">
+            <span class="text-indigo-700 font-medium">Contoh Email:</span>
+            <span id="badge-sample-email" class="font-mono font-bold text-indigo-900 bg-white px-2 py-0.5 rounded border border-indigo-200 truncate max-w-[210px]" title="26-01-10-001.tkj.x@ujian.smk.id">
+              26-01-10-001.tkj.x@ujian.smk.id
+            </span>
           </div>
 
           <!-- Cohort 1 -->
@@ -348,6 +374,12 @@
             </div>
             <div>
               <label for="input-group" class="block text-xs font-medium text-slate-700 mb-1">Group 1 (Grup Kelas)</label>
+              <input type="text" id="input-group"
+                class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
+                placeholder="cth: Sesi-1 (opsional)">
+            </div>
+          </div>
+        </div>
               <input type="text" id="input-group"
                 class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono text-slate-900"
                 placeholder="cth: Sesi-1 (opsional)">
