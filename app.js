@@ -1102,7 +1102,16 @@
     updatePasswordPolicyUI();
     syncCohort();
     setupEventListeners();
-    renderApp();
+
+    // Auto-load sample data if query param ?sample or ?demo is present
+    if (new URLSearchParams(window.location.search).has('sample') || new URLSearchParams(window.location.search).has('demo')) {
+      state.students = [];
+      state.randomPassMap.clear();
+      addStudentsFromRawPairs(SAMPLE_STUDENTS.map(s => ({ username: s.rawUsername, nama: s.rawFirstname })));
+    } else {
+      renderApp();
+    }
+
     lucide.createIcons();
   }
 

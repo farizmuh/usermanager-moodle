@@ -1,6 +1,8 @@
 # Moodle Exam User Generator
 
-Aplikasi web berbasis client-side (Single-Page Application dengan HTML5, Tailwind CSS, dan Vanilla JavaScript modern) untuk mengonversi data mentah siswa dari file Excel/CSV atau input paste menjadi file CSV siap unggah (**Bulk Upload Users**) untuk sistem ujian Moodle.
+![Tampilan Antarmuka Moodle Exam User Generator](assets/preview.png)
+
+> **Aplikasi Web Client-Side (SPA) Modern** untuk memformat dan mengonversi data mentah siswa (Excel/CSV/Paste) menjadi file CSV siap impor (**Bulk Upload Users**) serta Rekap Kartu Login Peserta Ujian Moodle dalam hitungan milidetik.
 
 Aplikasi ini berjalan **100% di sisi browser (client-side)** tanpa server backend atau database eksternal. Semua data aman dan tidak pernah dikirim ke internet luar.
 
@@ -42,6 +44,8 @@ Aplikasi ini berjalan **100% di sisi browser (client-side)** tanpa server backen
 
 ```
 usermanager-moodle/
+├── assets/
+│   └── preview.png  # Tangkapan layar antarmuka aplikasi
 ├── index.html       # Tampilan antarmuka SPA lengkap dengan Tailwind CSS & Lucide Icons
 ├── app.js           # Mesin pemrosesan, validasi, dan SheetJS import/export
 └── README.md        # Dokumentasi penggunaan aplikasi
